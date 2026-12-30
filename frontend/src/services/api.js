@@ -1,8 +1,7 @@
-
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: "https://foodbridge-backend-9sj3.onrender.com",
 });
 
 // Automatically attach JWT token
