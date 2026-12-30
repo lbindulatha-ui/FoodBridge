@@ -1,9 +1,13 @@
 
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../services/api";
 
 function Login() {
   const navigate = useNavigate();
+
+  // Show / Hide Password
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -19,19 +23,14 @@ function Login() {
 
       alert(response.data.message);
 
-// Save JWT token
-localStorage.setItem(
-  "token",
-  response.data.token
-);
+      localStorage.setItem("token", response.data.token);
 
-// Save user details
-localStorage.setItem(
-  "user",
-  JSON.stringify(response.data.user)
-);
+      localStorage.setItem(
+        "user",
+        JSON.stringify(response.data.user)
+      );
 
-navigate("/dashboard");
+      navigate("/dashboard");
     } catch (error) {
       alert(
         error.response?.data?.message ||
@@ -55,12 +54,23 @@ navigate("/dashboard");
             required
           />
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Enter Password"
-            required
-          />
+          <div className="password-wrapper">
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              placeholder="Enter Password"
+              required
+            />
+
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? "🙈" : "👁️"}
+            </button>
+          </div>
 
           <button type="submit">Login</button>
         </form>
